@@ -8,7 +8,7 @@ Use `PS512` algorithm for signing jwt with respective RSA keypair for `contractI
 
 JWT token example payload (as per [JWT](JSON-Web-Token-(JWT))):
 
-```
+```json
 {
    "client_id":"0jLwGICJEZQHxjieBiiq3kbSh9akSbNT_2gby1mba5niApxE3KqZqDkuEgjuBNITI",
    "code_challenge":"C_lvr4L5yiNcRefrUp03ZFDWb0QIctqpxL7DomsRAog",
@@ -24,7 +24,7 @@ JWT token example payload (as per [JWT](JSON-Web-Token-(JWT))):
 
 Authorize request example:
 
-```
+```shell
 curl -i -X POST \
    -H "Content-Type:application/json" \
    -H "Accept:application/json" \
@@ -34,7 +34,7 @@ curl -i -X POST \
  
  Authorization response example:
  
- ```
+ ```json
  {
     "session": {
         "expiry": 1640784470213,
@@ -66,21 +66,21 @@ Generate bearer token to exchange it for `access_token`.
 
 JWT token example payload:
 
-```
-    const token_payload = {
+```json
+    {
         "code_verifier": "2c20SN8woEyBTbK9aR98ecJmGh6QUAuyIGp5esyDSk6",
         "client_id": "0jLwGICJEZQHxjieBiiq3kbSh9akSbNT_2gby1mba5niApxE3KqZqDkuEgjuBNITI",
         "code": "93de95bee0aa7591482bad4ba72b64e5d11eb1577c2c218f63ee18d7536c972a5bce8951c06682d2673839efa4ef679d5b179b47c37520de75d78eb3e8bcd3e4c6ab648e3c314e51f403494c46712983",
         "grant_type": "authorization_code",
         "nonce": "430mRzWkUozwLdLx5gwVNUXRnXRi8gsa",
         "redirect_uri": "https://api.test.com/callback",
-        "timestamp": Date.now()
-    };
+        "timestamp": <current timestamp>
+    }
 ```
 
 Exchange token request example (as per [Exchanging for an access token](Token)):
 
-```
+```shell
 curl -i -X POST \
    -H "Content-Type:application/json" \
    -H "Accept:application/json" \
@@ -90,7 +90,7 @@ curl -i -X POST \
  
  Exchange token response example:
  
- ```
+ ```json
  {
     "token": "eyJhbGciOiJQUzUxMiIsImprdSI6Imh0dHBzOi8vYXBpLmRpZ2kubWUvdjEuNC9qd2tzL29hdXRoIiwia2lkIjoiaHR0cHM6Ly9kaWdpbWUtcHJvZC1rZXktdmF1bHQudmF1bHQuYXp1cmUubmV0L2tleXMvb2F1dGgvNmJhZmFkZTU2ODg0NDRlZjk0YzU5NzBjMjFiMjFiOTIiLCJ0eXAiOiJKV1QifQ.eyJhY2Nlc3NfdG9rZW4iOiJhNjhmMWYxMTI4MzQzMjQ4ZGYwNzMxYjM5MWNhOGYzMjYwMmE5MTMwY2Y5Y2EzYzYxNzMzNDBlNmI2NWYxODZiYmQzZjJlZWFiOTcxZGY1YWU4NGU5OTA5MWFiMjk0YmYwYjk2NjY4Mzc0NzRiYWRhMjY3ZThiNmViZTQ2ZjBhMmQzOTUxOGUzNzNjNmYzZDY0MmE1OWJjMTdlODY2YWE2IiwiY29uc2VudGlkIjoiNjI1ODE3YzI4MzI3MTg1NWYxYzMzMmYzNmYxODdlMmYiLCJleHBpcmVzX29uIjoxNjQwODY3OTMyLCJpZGVudGlmaWVyIjp7ImlkIjoiNzExZGQxODllYzM3NmNmNDNhNzA2NmFiOTc0YmJmOTYifSwicmVmcmVzaF90b2tlbiI6IjBhNzMwMjc2ODcyMTkwODc2MDkwZjM5YTJlNzgwODcxOTAyYTVhMmM3MWQxMTc3NGUwMjQ4ZGUzMzMwYjZiYTM3N2I2ZTgxMjY3OGM2YjA2ZDI0ODk3YTYzNjllNDRkYjA1OTYwNTI0ZWEyMDllMzVhMzhmZTVkM2I3ODgyMTVjZjhjMTIyNzFiMDU2ZDQzYmY4ZWNkNmUxY2Y5N2JiMTMiLCJ0b2tlbl90eXBlIjoiQmVhcmVyIn0.F3C5v1p9YVVfbmM7hfhSGc6zWPtJRMgcBgo65rJ6PhgDm1no7GJ887wK100Vfrg81udq-nCw5vI8AT08CtcyQj27MtADMJO8zpibFviNz8PdpELm-6fU4rT_T8lsbLp_jcKURSuYOClNYUvyf735fhCTPHpyzM81-KTf0gfq2nu5hJDUgIARZwNHHJXSS3uH7FQUengb81JtWal_pMUm02Fuf_t5pq_MaF_4lD52lJBI2rzrtGl4qbpw5vw0Bg-9GlT-wK2wxKvh_Kg8KnE3-pvd7d-s05OO65uOJbnFJGlVAGyv-_J_c9ZO4qUyhDUaUlqUnWHwVXnxz72SrZHP9Q"
 }
@@ -100,7 +100,7 @@ curl -i -X POST \
  
  Decoded token example:
  
- ```
+ ```json
  {
    "access_token":"a68f1f1128343248df0731b391ca8f32602a9130cf9ca3c6173340e6b65f186bbd3f2eeab971df5ae84e99091ab294bf0b9666837474bada267e8b6ebe46f0a2d39518e373c6f3d642a59bc17e866aa6",
    "consentid":"625817c283271855f1c332f36f187e2f",
@@ -117,21 +117,21 @@ curl -i -X POST \
  
  Generate bearer token to initiate data request (as per [Sync](Sync)).
  
- JWT Example paylodad:
+ JWT Example payload:
  
- ```
-     const ca_trigger_payload = {
+ ```json
+     {
         "access_token": "a68f1f1128343248df0731b391ca8f32602a9130cf9ca3c6173340e6b65f186bbd3f2eeab971df5ae84e99091ab294bf0b9666837474bada267e8b6ebe46f0a2d39518e373c6f3d642a59bc17e866aa6",
         "client_id": clientId,
         "nonce": "j4imRzWcUoq7LdLx5gwVNUXRnXRi7g7e",
         "redirect_uri": "https://api.test.com/callback",
-        "timestamp": Date.now()
+        "timestamp": <current timestamp>
     };
  ```
  
  Trigger data request example:
  
- ```
+ ```shell
  curl -i -X POST \
    -H "Content-Type:application/json" \
    -H "Accept:application/json" \
@@ -143,7 +143,7 @@ curl -i -X POST \
  
  Trigger data request response payload example:
  
- ```
+ ```json
  {
     "session": {
         "expiry": 1640785544117,
@@ -158,7 +158,7 @@ curl -i -X POST \
  
  Get files list request example (as per [List user files](Querying-Data#list-user-files)):
  
- ```
+ ```shell
  curl -i -X GET \
    -H "Content-Type:application/json" \
    -H "Accept:application/json" \
@@ -167,7 +167,7 @@ curl -i -X POST \
  
  Pending response payload example:
  
- ```
+ ```json
    {
     "status": {
         "state": "pending"
@@ -177,7 +177,7 @@ curl -i -X POST \
  
  Running response payload example:
  
- ```
+ ```json
    {
       "status": {
       "state": "running",
@@ -196,7 +196,7 @@ curl -i -X POST \
  
  Running response payload (some files available) example:
  
- ```
+ ```json
    {
      "status": {
        "state": "running",
@@ -219,7 +219,8 @@ curl -i -X POST \
 ```
 
 Completed response payload example:
-```
+
+```json
    {
      "status": {
        "state": "completed",
@@ -249,8 +250,4 @@ Completed response payload example:
 
 Use `GET /v1.6/permission-access/query/<sessionKey>/<fileName>` to download file (as per [Get file](Querying-Data#get-file))
 
-Example:
-
-```
-   GET /v1.6/permission-access/query/9GgNP2GMF9Avvedjb15FOjd3mw4NA4qj/18_1_4_1_2_D201806_0.json
-```
+Example: `GET /v1.6/permission-access/query/9GgNP2GMF9Avvedjb15FOjd3mw4NA4qj/18_1_4_1_2_D201806_0.json`
