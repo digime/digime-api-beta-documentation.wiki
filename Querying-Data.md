@@ -10,7 +10,7 @@ GET /v1.5/permission-access/query/<sessionKey>
 
 | Parameter | Required | Description | Type |
 |-|-|-|-|
-| `sessionKey` | Yes | A valid [session key](./session.md). | string |
+| `sessionKey` | Yes | A valid [session key](Session). | string |
 
 
 ## Request Headers
