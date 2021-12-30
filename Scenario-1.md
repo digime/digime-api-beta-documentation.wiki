@@ -50,15 +50,15 @@ Decode token from authorization response to obtain `preauthorization_code`. Use 
 
 Parameter `service` must be passed in order to onboard specific service for which data is fetched. This is needed only temporary as it should be derived from contract.
 
-Most common services
+Most common services:
 -----------------------------
-| Service name | Service Id |
+| Service Id | Service Name |
 -----------------------------
-| 1            | Facebook   |
----------------|-------------
-| 2            | Twitter    |
+| 1          | Facebook     |
+-------------|---------------
+| 2          | Twitter      |
 -----------------------------
-| 420          | Instagram  |
+| 420        | Instagram    |
 -----------------------------
 
 Example: 
