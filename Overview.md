@@ -1,12 +1,12 @@
 # Scenario 1 - New user, Consent contract (+ optional source on-board)
 
 ## Authorization
-Acquire a preauthorization code (`POST /v1.6/oauth/authorize`) as per [Authorization](./authorize.md)
+Acquire a preauthorization code (`POST /v1.6/oauth/authorize`) as per [Authorization](Authorization)
 
 #### Generating JWT token
 Use `PS512` algorithm for signing jwt with respective RSA keypair for `contractId` being used.
 
-JWT token example payload (as per [JWT](./jwt.md)):
+JWT token example payload (as per [JWT](JSON-Web-Token-(JWT))):
 
 ```
 {
@@ -115,7 +115,7 @@ curl -i -X POST \
  
  ## Trigger data request
  
- Generate bearer token to initiate data request (as per [Sync](./sync.md)).
+ Generate bearer token to initiate data request (as per [Sync](Sync)).
  
  JWT Example paylodad:
  
@@ -156,7 +156,7 @@ curl -i -X POST \
  
  Use provided session key to get files list. Until files are ready to be downloaded `pending` or `running` state is returned.
  
- Get files list request example (as per [List user files](./query.md#list-user-files)):
+ Get files list request example (as per [List user files](Querying-Data#list-user-files)):
  
  ```
  curl -i -X GET \
@@ -247,7 +247,7 @@ Completed response payload example:
 
 ## Download file 
 
-Use `GET /v1.6/permission-access/query/<sessionKey>/<fileName>` to download file (as per [Get file](./query.md#get-file))
+Use `GET /v1.6/permission-access/query/<sessionKey>/<fileName>` to download file (as per [Get file](Querying-Data#get-file))
 
 Example:
 
