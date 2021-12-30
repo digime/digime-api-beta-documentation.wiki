@@ -94,4 +94,4 @@ The `preauthorization_code` is then passed into the digi.me client in exchange f
 
 ### Response Errors
 
-Subject to [Application](./errors.md#application-errors), [Contract](./errors.md#contract-errors), [General](./errors.md#general) and [OAuth](./errors.md#oauth-errors) related errors.
+Subject to [Application](Errors#application-errors), [Contract](Errors#contract-errors), [General](Errors#general) and [OAuth](Errors#oauth-errors) related errors.
