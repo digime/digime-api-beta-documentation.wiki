@@ -132,11 +132,11 @@ curl -i -X POST \
  ```json
      {
         "access_token": "a68f1f1128343248df0731b391ca8f32602a9130cf9ca3c6173340e6b65f186bbd3f2eeab971df5ae84e99091ab294bf0b9666837474bada267e8b6ebe46f0a2d39518e373c6f3d642a59bc17e866aa6",
-        "client_id": clientId,
+        "client_id": <clientId>,
         "nonce": "j4imRzWcUoq7LdLx5gwVNUXRnXRi7g7e",
         "redirect_uri": "https://api.test.com/callback",
         "timestamp": <current timestamp>
-    };
+    }
  ```
  
  Trigger data request example:
@@ -192,7 +192,7 @@ curl -i -X POST \
       "status": {
       "state": "running",
       "details": {
-         "<accountId">: {
+         "<accountId>": {
             "state": "<running|completed|partial>"
          }
             .
@@ -211,7 +211,7 @@ curl -i -X POST \
      "status": {
        "state": "running",
        "details": {
-         "<accountId">: {
+         "<accountId>": {
            "state": "<running|completed|partial>"
          }
          .
@@ -235,7 +235,7 @@ Completed response payload example:
      "status": {
        "state": "completed",
        "details": {
-         "<accountId">: {
+         "<accountId>": {
            "state": "completed"
          }
          .
