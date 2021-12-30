@@ -13,7 +13,9 @@ the encrypted Hash & Data is sourced from the remaining bytes and is symmetrical
 
 ## File Anatomy
 
-![Encrypted File Anatomy](encrypted-file-anatomy.png)
+| Encrypted DSK | DIV | Encrypted Hash & Data |
+|-|-|-|
+| 256 bytes | 16 bytes| 80+ bytes |
 
 Code snippet in node.js:
 ```
