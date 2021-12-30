@@ -2,10 +2,6 @@ The digi.me authorization flow enables websites or applications (consumers) to a
 
 # Authorization Request
 
-| v1.5 | v1.6 |
-|-|-|
-|`POST /v1.5/oauth/authorize`|`POST /v1.6/oauth/authorize`|
-
 ## Request Header
 
 | Parameter | Required | Description | Type |
