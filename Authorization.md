@@ -46,8 +46,8 @@ Learn more about the `code_challenge` and `code_challenge_method` with [PKCE](PK
 
 | Parameter | Required | Description | Type |
 |-|-|-|-|
-| `limits` | No | Session limits to specify different limitations, ie for how long to wait for new data, for more details check [session](./session.md) | [Limit] |
-| `scope` | No | Session Scope to specify which subset of data the contract scope will be returned, for more details check [session](./session.md) | [Scope] |
+| `limits` | No | Session limits to specify different limitations, ie for how long to wait for new data, for more details check [session](Session) | [Limit] |
+| `scope` | No | Session Scope to specify which subset of data the contract scope will be returned, for more details check [session](Session) | [Scope] |
 ---
 
 ## Sample Request
