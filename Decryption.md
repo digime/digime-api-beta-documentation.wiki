@@ -18,7 +18,7 @@ the encrypted Hash & Data is sourced from the remaining bytes and is symmetrical
 | 256 bytes | 16 bytes| 80+ bytes |
 
 Code snippet in node.js:
-```
+```js
 const decryptData = (key: NodeRSA, response: Buffer): Buffer => {
 
     // Extract DSK and DIV
