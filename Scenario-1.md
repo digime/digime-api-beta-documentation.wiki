@@ -1,4 +1,4 @@
-# Scenario 1 - New user, Consent contract (+ optional source on-board)
+# New user, Consent contract (+ optional source on-board)
 
 ## Authorization
 Acquire a preauthorization code (`POST /v1.6/oauth/authorize`) as per [Authorization](Authorization)
