@@ -60,6 +60,8 @@ Most common services:
 | 2          | Twitter      |
 | 420        | Instagram    |
 
+Full list of services can be found on digi.me developers [page](https://developers.digi.me/docs/references/services)
+
 Example: 
 ```
 https://api.digi.me/apps/saas/authorize?code=7fc8bd3135db52c4fe7a713f195bb13a8c5153a8efcf38e12441f48776fea570a2b4c5ad66318d5e887884c843b728065b25024eb1aed9ed0e8f03136850e5da5ddd8af5883c81379c30828f7995ca82&callback=https://api.test.com/callback&service=1
