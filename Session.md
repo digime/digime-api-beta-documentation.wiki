@@ -1,4 +1,8 @@
-# WIP contextualize for trigger action request
+# Overview
+
+Each data exchange is executed within context of a session. Session provides context for data exchange as well as additional control of Scoping and Limits for given data exchange. This page describes their semantics.
+
+They can be provided with Authorization request https://github.com/digime/digime-saas/wiki/Authorization#request-body
 
 #### Scope
 If you only want to retrieve a subset of data that your contract allows, then setting the CAScope parameter when establishing the session will allow you to filter user data by time range, service group, service or object type. Note, the data you request is limited by your contract, so scoping can only allow you to filter on the maximum amount of data your contract allows.
