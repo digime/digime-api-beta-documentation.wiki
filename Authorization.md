@@ -6,7 +6,7 @@ The digi.me authorization flow enables websites or applications (consumers) to a
 
 | Parameter | Required | Description | Type |
 |-|-|-|-|
-| `Authorization` | Yes | Authentication type. Use `Bearer` and a JWT token. The JWT should be a string in the format `xxxxx.yyyyy.zzzzz`. [Learn more about JWT creation](./jwt.md).| string |
+| `Authorization` | Yes | Authentication type. Use `Bearer` and a JWT token. The JWT should be a string in the format `xxxxx.yyyyy.zzzzz`. [Learn more about JWT creation](JSON-Web-Token-(JWT)).| string |
 | `Accept` | Yes | The content types, expressed as MIME types, the client is able to understand. Use `application/json`. | string |
 
 
