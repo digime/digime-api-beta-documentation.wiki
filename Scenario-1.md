@@ -55,9 +55,7 @@ Most common services:
 | Service Id | Service Name |
 -------------|---------------
 | 1          | Facebook     |
--------------|---------------
 | 2          | Twitter      |
--------------|---------------
 | 420        | Instagram    |
 
 Example: 
