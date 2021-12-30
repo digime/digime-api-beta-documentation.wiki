@@ -46,11 +46,24 @@ curl -i -X POST \
 
 ## User consent
 
-Decode token from authorization response to obtain `preauthorization_code`. Use `preauthorization_code` to open SaaS client in browser with following url: https://api.digi.me/apps/saas/authorize?code=<preauthorization_code>&callback=<redirect_uri>
+Decode token from authorization response to obtain `preauthorization_code`. Use `preauthorization_code` to open SaaS client in browser with following url: https://api.digi.me/apps/saas/authorize?code=<preauthorization_code>&callback=<redirect_uri>&service=<serviceId>
+
+Parameter `service` must be passed in order to onboard specific service for which data is fetched. This is needed only temporary as it should be derived from contract.
+
+Most common services
+
+| Service name | Service Id |
+-----------------------------
+| 1            | Facebook   |
+---------------|-------------
+| 2            | Twitter    |
+-----------------------------
+| 420          | Instagram  |
+-----------------------------
 
 Example: 
 ```
-https://api.digi.me/apps/saas/authorize?code=7fc8bd3135db52c4fe7a713f195bb13a8c5153a8efcf38e12441f48776fea570a2b4c5ad66318d5e887884c843b728065b25024eb1aed9ed0e8f03136850e5da5ddd8af5883c81379c30828f7995ca82&callback=https://api.test.com/callback
+https://api.digi.me/apps/saas/authorize?code=7fc8bd3135db52c4fe7a713f195bb13a8c5153a8efcf38e12441f48776fea570a2b4c5ad66318d5e887884c843b728065b25024eb1aed9ed0e8f03136850e5da5ddd8af5883c81379c30828f7995ca82&callback=https://api.test.com/callback&service=1
 ```
 
 User is redirected to specified callback url with `code` as query parameter in redirect url.
