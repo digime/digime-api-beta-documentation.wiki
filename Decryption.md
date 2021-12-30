@@ -1,3 +1,4 @@
+# WIP - adjust for binary response
 # Reading an encrypted file
 In order to decrypt user file, we will need the private key associated to your contract. This should have been given to you when your contract was first created.
 
