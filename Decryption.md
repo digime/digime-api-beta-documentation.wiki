@@ -1,7 +1,7 @@
 # Reading an encrypted file
 In order to decrypt user file, we will need the private key associated to your contract. This should have been given to you when your contract was first created.
 
-Once you've received user data from the [query endpoint](Querying-Data), you would have received the file content in the form of a `Base64` string.
+Once you've received user data from the [query endpoint](Querying-Data), you would have received the file content in the encrypted binary form.
 
 In order to decrypt the data: 
 
