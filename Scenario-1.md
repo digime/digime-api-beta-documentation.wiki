@@ -46,7 +46,7 @@ curl -i -X POST \
 
 ## User consent
 
-Decode token from authorization response to obtain `preauthorization_code`. Use `preauthorization_code` to open SaaS client in browser with following url: https://api.digi.me/apps/saas/authorize?code=<preauthorization_code>&callback=<redirect_uri>&service=<serviceId>
+Decode token from authorization response to obtain `preauthorization_code`. Use `preauthorization_code` to open SaaS client in browser with following url: `https://api.digi.me/apps/saas/authorize?code=<preauthorization_code>&callback=<redirect_uri>&service=<serviceId>`
 
 Parameter `service` MUST be passed in order to onboard specific service for which data is fetched. This is needed only temporary as it should be derived from contract.
 
