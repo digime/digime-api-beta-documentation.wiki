@@ -1,7 +1,3 @@
----
-title: Access Token
----
-
 # Exchanging for an access token
 We can use this endpoint to retrieve a new access token. There are two scenarios when this can be used:
 1. Once you've got an authorization code, you can exchange it for an access token.
