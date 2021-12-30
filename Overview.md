@@ -154,7 +154,7 @@ curl -i -X POST \
  
  ## Get files list
  
- Use provided session key to get files list. Until files are ready to be downloaded `pending` or `running` state is returned.
+ Use provided `session.key` to get files list. Until files are ready to be downloaded `pending` or `running` state is returned.
  
  Get files list request example (as per [List user files](Querying-Data#list-user-files)):
  
