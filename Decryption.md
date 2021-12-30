@@ -38,7 +38,7 @@ const decryptData = (key: NodeRSA, response: Buffer): Buffer => {
     const dataHash: Buffer = crypto.createHash("sha512").update(data).digest();
 
     if (!dataHash.equals(hash)) {
-        throw new FileDecryptionError("Hash is not valid");
+        throw new Error("Hash is not valid");
     }
 
     return data;
