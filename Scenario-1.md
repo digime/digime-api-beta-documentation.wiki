@@ -53,11 +53,11 @@ Parameter `service` must be passed in order to onboard specific service for whic
 Most common services:
 
 | Service Id | Service Name |
------------------------------
+-------------|---------------
 | 1          | Facebook     |
 -------------|---------------
 | 2          | Twitter      |
------------------------------
+-------------|---------------
 | 420        | Instagram    |
 
 Example: 
