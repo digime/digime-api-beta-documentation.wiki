@@ -5,8 +5,8 @@ The digi.me authorization flow enables websites or applications (consumers) to a
 ## Request Header
 
 | Parameter | Required | Description | Type |
-|-|-|-|-|-|
-| `Authorization` | Yes | Authentication type. Use `Bearer` and a JWT token. The JWT should be a string in the format `xxxxx.yyyyy.zzzzz`. [Learn more about JWT creation](./jwt.md).| string | 1.5 and 1.6 |
+|-|-|-|-|
+| `Authorization` | Yes | Authentication type. Use `Bearer` and a JWT token. The JWT should be a string in the format `xxxxx.yyyyy.zzzzz`. [Learn more about JWT creation](./jwt.md).| string |
 | `Accept` | Yes | The content types, expressed as MIME types, the client is able to understand. Use `application/json`. | string |
 
 
@@ -45,7 +45,7 @@ Learn more about the `code_challenge` and `code_challenge_method` with [PKCE](./
 ### Request Body
 
 | Parameter | Required | Description | Type |
-|-|-|-|-|-|
+|-|-|-|-|
 | `limits` | No | Session limits to specify different limitations, ie for how long to wait for new data, for more details check [session](./session.md) | [Limit] |
 | `scope` | No | Session Scope to specify which subset of data the contract scope will be returned, for more details check [session](./session.md) | [Scope] |
 ---
