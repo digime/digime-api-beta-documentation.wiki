@@ -1,4 +1,3 @@
-# WIP - adjust for binary response
 # Reading an encrypted file
 In order to decrypt user file, we will need the private key associated to your contract. This should have been given to you when your contract was first created.
 
@@ -20,28 +19,20 @@ the encrypted Hash & Data is sourced from the remaining bytes and is symmetrical
 
 Code snippet in node.js:
 ```
-const decryptData = (key: NodeRSA, fileData: string): Buffer => {
-    if (!isString(fileData)) {
-        throw new FileDecryptionError(`File data is not a string, received: "${fileData}"`);
-    }
-    // Verify file data is of correct length
-    if (!isValidSize(fileData)) {
-        throw new FileDecryptionError("File size not valid");
-    }
+const decryptData = (key: NodeRSA, response: Buffer): Buffer => {
 
-    const file: Buffer = Buffer.from(fileData, "base64");
+    // Extract DSK and DIV
+    const dsk: Buffer = key.decrypt(response.slice(0, 256)); // initial 256 bytes
+    const div: Buffer = response.slice(256, 272); // 16 bytes after DSK
+    const encryptedHashAndData: Buffer = response.slice(272); // rest of bytes are encrypted Hash & Data
 
-    // Recover DSK and DIV
-    const dsk: Buffer = key.decrypt(file.slice(0, 256));
-    const div: Buffer = file.slice(256, 272);
-
-    // Recover concated hash and data
+    // Decrypt concatenated hash and data
     const decipher = crypto.createDecipheriv("aes-256-cbc", dsk, div);
-    const hashAndData = Buffer.concat([decipher.update(file.slice(272)), decipher.final()]);
+    const hashAndData = Buffer.concat([decipher.update(encryptedHashAndData), decipher.final()]);
 
     // Separate hash and data
-    const hash: Buffer = hashAndData.slice(0, 64);
-    const data: Buffer = hashAndData.slice(64);
+    const hash: Buffer = hashAndData.slice(0, 64); // initial 64 bytes
+    const data: Buffer = hashAndData.slice(64); // remaining bytes
 
     // Validate data
     const dataHash: Buffer = crypto.createHash("sha512").update(data).digest();
@@ -53,4 +44,3 @@ const decryptData = (key: NodeRSA, fileData: string): Buffer => {
     return data;
 };
 ```
-[Reference to the whole file](https://github.com/digime/digime-sdk-js/blob/master/src/crypto.ts).
