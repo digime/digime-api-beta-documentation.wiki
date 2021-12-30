@@ -6,6 +6,8 @@ Acquire a preauthorization code (`POST /v1.6/oauth/authorize`) as per [Authoriza
 #### Generating JWT token
 Use `PS512` algorithm for signing jwt with respective RSA keypair for `contractId` being used.
 
+`clientId` used in JWT token is composite id in format <`appId`>_<`contractId`>
+
 JWT token example payload (as per [JWT](JSON-Web-Token-(JWT))):
 
 ```json
