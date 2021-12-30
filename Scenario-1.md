@@ -60,7 +60,7 @@ Most common services:
 | 2          | Twitter      |
 | 420        | Instagram    |
 
-Full list of services can be found on digi.me developers [page](https://developers.digi.me/docs/references/services)
+Full list of services can be found on digi.me developers [page](https://developers.digi.me/docs/references/services).
 
 Example: 
 ```
