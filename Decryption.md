@@ -17,28 +17,47 @@ the encrypted Hash & Data is sourced from the remaining bytes and is symmetrical
 |-|-|-|
 | 256 bytes | 16 bytes| 80+ bytes |
 
-Code snippet in node.js:
+Decryption excerpt adapted from [JS SDK](https://github.com/digime/digime-sdk-nodejs/blob/master/src/crypto.ts) (`nodejs`/`typescript`):
 ```js
-const decryptData = (key: NodeRSA, response: Buffer): Buffer => {
+const BYTES = {
+    DSK: [0, 256],
+    DIV: [256, 272],
+    HASH_DATA: [272],
+    HASH: [0, 64],
+    DATA: [64],
+};
+
+const isValidSize = (data: Buffer): boolean => {
+    const bytes = data.length;
+    return bytes >= 352 && bytes % 16 === 0;
+};
+
+const decryptData = (key: NodeRSA, file: Buffer): Buffer => {
+    // Verify file data is of correct length
+    if (!isValidSize(file)) {
+        throw new FileDecryptionError("File size not valid");
+    }
 
     // Extract DSK and DIV
-    const dsk: Buffer = key.decrypt(response.slice(0, 256)); // initial 256 bytes
-    const div: Buffer = response.slice(256, 272); // 16 bytes after DSK
-    const encryptedHashAndData: Buffer = response.slice(272); // rest of bytes are encrypted Hash & Data
+    const encryptedDSK: Buffer = file.slice(...BYTES.DSK); // initial 256 bytes - DSK encrypted with consumer Private Key
+    const dsk: Buffer = key.decrypt(encryptedDSK); // Decrypt DSK with consumer Private Key
+    const div: Buffer = file.slice(...BYTES.DIV); // next 16 bytes (256 to 272) - DIV
 
-    // Decrypt concatenated hash and data
+    // Extract concatenated hash and data
+    const encryptedHashAndData = file.slice(...BYTES.HASH_DATA); // remaining bytes - 272 til the end
+
+    // Decrypt concatenated hash and data with DSK, DIV 
     const decipher = crypto.createDecipheriv("aes-256-cbc", dsk, div);
-    const hashAndData = Buffer.concat([decipher.update(encryptedHashAndData), decipher.final()]);
+    const hashAndData = Buffer.concat([decipher.update(encryptedHashAndData), decipher.final()]); // decrypt
 
-    // Separate hash and data
-    const hash: Buffer = hashAndData.slice(0, 64); // initial 64 bytes
-    const data: Buffer = hashAndData.slice(64); // remaining bytes
+    // Extract hash and data
+    const hash: Buffer = hashAndData.slice(...BYTES.HASH); // initial 64 bytes
+    const data: Buffer = hashAndData.slice(...BYTES.DATA); // remaining bytes
 
-    // Validate data
+    // Hash plain data and compare with extracted hash to validate
     const dataHash: Buffer = crypto.createHash("sha512").update(data).digest();
-
     if (!dataHash.equals(hash)) {
-        throw new Error("Hash is not valid");
+        throw new FileDecryptionError("Hash is not valid");
     }
 
     return data;
