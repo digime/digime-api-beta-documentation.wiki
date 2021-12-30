@@ -159,7 +159,7 @@ curl --location --request GET 'https://api.digi.me/v1.6/permission-access/query/
 | ---           | ---               | ---       |
 | `X-Metadata` | Base64 encoded JSON object describing the file contents in human readable format. | string    |
 
-See [decyption](Decryption) to learn about user data decryption.
+See [decryption](Decryption) to learn about user data decryption.
 
 ### Response Errors
 
