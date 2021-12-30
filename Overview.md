@@ -78,7 +78,7 @@ JWT token example payload:
     };
 ```
 
-Exchange token request example (as per [Exchanging for an access token](./token.md)):
+Exchange token request example (as per [Exchanging for an access token](Token)):
 
 ```
 curl -i -X POST \
