@@ -11,6 +11,9 @@ In order to decrypt the data:
 the encrypted Hash & Data is sourced from the remaining bytes and is symmetrically decrypted with `decryptAes256` using the `DIV` and `DSK`. The output will always be a variable length byte array, the first `64` bytes of which is the Data Hash, and the remaining bytes is the actual data.
 - The data is hashed using `hashSha512`, then the resulting `64` byte Hash is compared to the Data Hash. If they do not match, then the file has been tampered with or corrupted in transit or storage;
 
+## File Anatomy
+
+![Encrypted File Anatomy](encrypted-file-anatomy.png)
 
 Code snippet in node.js:
 ```
@@ -26,16 +29,16 @@ const decryptData = (key: NodeRSA, fileData: string): Buffer => {
     const file: Buffer = Buffer.from(fileData, "base64");
 
     // Recover DSK and DIV
-    const dsk: Buffer = key.decrypt(file.slice(...BYTES.DSK));
-    const div: Buffer = file.slice(...BYTES.DIV);
+    const dsk: Buffer = key.decrypt(file.slice(0, 256));
+    const div: Buffer = file.slice(256, 272);
 
     // Recover concated hash and data
     const decipher = crypto.createDecipheriv("aes-256-cbc", dsk, div);
-    const hashAndData = Buffer.concat([decipher.update(file.slice(...BYTES.HASH_DATA)), decipher.final()]);
+    const hashAndData = Buffer.concat([decipher.update(file.slice(272)), decipher.final()]);
 
     // Separate hash and data
-    const hash: Buffer = hashAndData.slice(...BYTES.HASH);
-    const data: Buffer = hashAndData.slice(...BYTES.DATA);
+    const hash: Buffer = hashAndData.slice(0, 64);
+    const data: Buffer = hashAndData.slice(64);
 
     // Validate data
     const dataHash: Buffer = crypto.createHash("sha512").update(data).digest();
