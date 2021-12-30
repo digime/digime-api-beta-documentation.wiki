@@ -40,7 +40,7 @@ The JWT payload for the `Authorization` string:
 | `timestamp` | Yes | Unix timestamp in seconds. | number |
 
 ### Proof Key for Code Exchange (PKCE)
-Learn more about the `code_challenge` and `code_challenge_method` with [PKCE](./pkce.md).
+Learn more about the `code_challenge` and `code_challenge_method` with [PKCE](PKCE).
 
 ### Request Body
 
