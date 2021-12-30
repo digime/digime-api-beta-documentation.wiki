@@ -30,7 +30,7 @@ The JWT payload for the `Authorization` string:
 |-|-|-|-|
 | `access_token` | No | Previously received access_token can be used to restore user context.| string |
 | `client_id` | Yes | A string consisting of the application ID and contract ID separated by an underscore. ie `appId_contractId`.| string |
-| `code_challenge` | Yes | Base64-URL-encoded string of the SHA256 hash of the code_verifier. See [PKCE](./pkce.md) for details.| string |
+| `code_challenge` | Yes | Base64-URL-encoded string of the SHA256 hash of the code_verifier. See [PKCE](PKCE) for details.| string |
 | `code_challenge_method` | Yes | Method used to verify code challenge. Use the value `S256`. | string |
 | `nonce` | Yes | A 32-char string made up of random alphanumeric characters. | string |
 | `redirect_uri` | Yes | The URI to return the user to after authorization is complete, defined in the contract. | string |
