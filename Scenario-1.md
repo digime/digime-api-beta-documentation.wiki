@@ -127,45 +127,6 @@ curl -i -X POST \
 }
  ```
  
- ## Trigger data request
- 
- Generate bearer token to initiate data request (as per [Sync](Sync)).
- 
- JWT Example payload:
- 
- ```json
-     {
-        "access_token": "a68f1f1128343248df0731b391ca8f32602a9130cf9ca3c6173340e6b65f186bbd3f2eeab971df5ae84e99091ab294bf0b9666837474bada267e8b6ebe46f0a2d39518e373c6f3d642a59bc17e866aa6",
-        "client_id": <clientId>,
-        "nonce": "j4imRzWcUoq7LdLx5gwVNUXRnXRi7g7e",
-        "redirect_uri": "https://api.test.com/callback",
-        "timestamp": <current timestamp>
-    }
- ```
- 
- Trigger data request example:
- 
- ```shell
- curl -i -X POST \
-   -H "Content-Type:application/json" \
-   -H "Accept:application/json" \
-   -H "Authorization:Bearer eyJhbGciOiJQUzUxMiIsInR5cCI6IkpXVCJ9.eyJhY2Nlc3NfdG9rZW4iOiJhNjhmMWYxMTI4MzQzMjQ4ZGYwNzMxYjM5MWNhOGYzMjYwMmE5MTMwY2Y5Y2EzYzYxNzMzNDBlNmI2NWYxODZiYmQzZjJlZWFiOTcxZGY1YWU4NGU5OTA5MWFiMjk0YmYwYjk2NjY4Mzc0NzRiYWRhMjY3ZThiNmViZTQ2ZjBhMmQzOTUxOGUzNzNjNmYzZDY0MmE1OWJjMTdlODY2YWE2IiwiY2xpZW50X2lkIjoiMGpMd0dJQ0pFWlFIeGppZUJpaXEza2JTaDlha1NiTlRfTFBnZDRJZUJ1ZWdyRUpCdjc3VUVmakxPRjhWbUQzS2UiLCJub25jZSI6Imo0aW1SeldjVW9xN0xkTHg1Z3dWTlVYUm5YUmk3ZzdlIiwicmVkaXJlY3RfdXJpIjoiaHR0cHM6Ly9hcGkudGVzdC5jb20vY2FsbGJhY2siLCJ0aW1lc3RhbXAiOjE2NDA3ODE5MzAzOTZ9.WtMBxw5LP-4h7YXCxKqLxYWBIzwZBfCVIqVgWoQGNPUGxiS7Qz6oQp6K884FJfy41lRtgciZajpm6f8_q4FoPPK4vnqZ_BMIAOPHMABG1g2xDpf87tNTKHfbI0aDZaFp-wSKgZ6xcYGDiwIRguyKTQeZh4-72w_izsTUMQ9s3g7YOAM7q1IArXBODE06i23ZsYLlNXxJSCSNmoh0oC40GSPh_cgTHxzj6mJpWeL3SScakCQt_UWh502agTASHAPIgwC66Sv6BN0e_mENLEYE_v2NeAtqkXlID6ybcMceMjLTda6hD7AZAtwvlFL-bP4Qfk-P9BnAnw6ScNR4JUOJIw" \
-   -d \
-'' \
- 'https://api.digi.me/v1.6/permission-access/trigger'
- ```
- 
- Trigger data request response payload example:
- 
- ```json
- {
-    "session": {
-        "expiry": 1640785544117,
-        "key": "9GgNP2GMF9Avvedjb15FOjd3mw4NA4qj"
-    }
- }
- ```
- 
  ## Get files list
  
  Use provided `session.key` to get files list. Until files are ready to be downloaded `pending` or `running` state is returned.
@@ -265,3 +226,44 @@ Completed response payload example:
 Use `GET /v1.6/permission-access/query/<sessionKey>/<fileName>` to download file (as per [Get file](Querying-Data#get-file))
 
 Example: `GET /v1.6/permission-access/query/9GgNP2GMF9Avvedjb15FOjd3mw4NA4qj/18_1_4_1_2_D201806_0.json`
+
+ ## Trigger data request
+
+ In order to get latest subsequent data re-sync should be triggered. 
+ 
+ Generate bearer token to initiate data request (as per [Sync](Sync)).
+ 
+ JWT Example payload:
+ 
+ ```json
+     {
+        "access_token": "a68f1f1128343248df0731b391ca8f32602a9130cf9ca3c6173340e6b65f186bbd3f2eeab971df5ae84e99091ab294bf0b9666837474bada267e8b6ebe46f0a2d39518e373c6f3d642a59bc17e866aa6",
+        "client_id": <clientId>,
+        "nonce": "j4imRzWcUoq7LdLx5gwVNUXRnXRi7g7e",
+        "redirect_uri": "https://api.test.com/callback",
+        "timestamp": <current timestamp>
+    }
+ ```
+ 
+ Trigger data request example:
+ 
+ ```shell
+ curl -i -X POST \
+   -H "Content-Type:application/json" \
+   -H "Accept:application/json" \
+   -H "Authorization:Bearer eyJhbGciOiJQUzUxMiIsInR5cCI6IkpXVCJ9.eyJhY2Nlc3NfdG9rZW4iOiJhNjhmMWYxMTI4MzQzMjQ4ZGYwNzMxYjM5MWNhOGYzMjYwMmE5MTMwY2Y5Y2EzYzYxNzMzNDBlNmI2NWYxODZiYmQzZjJlZWFiOTcxZGY1YWU4NGU5OTA5MWFiMjk0YmYwYjk2NjY4Mzc0NzRiYWRhMjY3ZThiNmViZTQ2ZjBhMmQzOTUxOGUzNzNjNmYzZDY0MmE1OWJjMTdlODY2YWE2IiwiY2xpZW50X2lkIjoiMGpMd0dJQ0pFWlFIeGppZUJpaXEza2JTaDlha1NiTlRfTFBnZDRJZUJ1ZWdyRUpCdjc3VUVmakxPRjhWbUQzS2UiLCJub25jZSI6Imo0aW1SeldjVW9xN0xkTHg1Z3dWTlVYUm5YUmk3ZzdlIiwicmVkaXJlY3RfdXJpIjoiaHR0cHM6Ly9hcGkudGVzdC5jb20vY2FsbGJhY2siLCJ0aW1lc3RhbXAiOjE2NDA3ODE5MzAzOTZ9.WtMBxw5LP-4h7YXCxKqLxYWBIzwZBfCVIqVgWoQGNPUGxiS7Qz6oQp6K884FJfy41lRtgciZajpm6f8_q4FoPPK4vnqZ_BMIAOPHMABG1g2xDpf87tNTKHfbI0aDZaFp-wSKgZ6xcYGDiwIRguyKTQeZh4-72w_izsTUMQ9s3g7YOAM7q1IArXBODE06i23ZsYLlNXxJSCSNmoh0oC40GSPh_cgTHxzj6mJpWeL3SScakCQt_UWh502agTASHAPIgwC66Sv6BN0e_mENLEYE_v2NeAtqkXlID6ybcMceMjLTda6hD7AZAtwvlFL-bP4Qfk-P9BnAnw6ScNR4JUOJIw" \
+   -d \
+'' \
+ 'https://api.digi.me/v1.6/permission-access/trigger'
+ ```
+ 
+ Trigger data request response payload example:
+ 
+ ```json
+ {
+    "session": {
+        "expiry": 1640785544117,
+        "key": "9GgNP2GMF9Avvedjb15FOjd3mw4NA4qj"
+    }
+ }
+ ```
